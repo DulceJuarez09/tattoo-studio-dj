@@ -1,0 +1,316 @@
+/* Colores principales en negro, rosa y blanco */
+:root {
+  --negro-base: #0f0d10;
+  --negro-tarjeta: #18141a;
+  --negro-borde: #2d222c;
+  --rosa-principal: #ff69b4;
+  --rosa-claro: #ffb6dc;
+  --rosa-fuerte: #e04393;
+  --blanco-toque: #ffffff;
+  --blanco-suave: #f7f4f6;
+  --texto-gris: #d8ccd3;
+}
+
+/* Quito márgenes y rellenos por defecto */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--negro-base);
+  color: var(--blanco-toque);
+  line-height: 1.6;
+}
+
+/* Barra de navegación superior */
+.topbar {
+  background-color: var(--negro-base);
+  border-bottom: 2px solid var(--rosa-principal);
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Logo redondo con borde rosa */
+.brand-box img,
+header img,
+.topbar img {
+  width: 52px;
+  height: 52px;
+  max-width: 52px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--rosa-principal);
+  background-color: var(--blanco-toque);
+  margin: 0;
+}
+
+.brand-title {
+  color: var(--blanco-toque);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.brand-title span {
+  color: var(--rosa-principal);
+}
+
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar a {
+  color: var(--blanco-toque);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+
+.topbar a:hover {
+  color: var(--rosa-claro);
+  border-color: var(--rosa-principal);
+}
+
+/* Contenedor principal centrado */
+.container {
+  max-width: 1020px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Tarjetas oscuras con borde rosa */
+.card,
+section {
+  background-color: var(--negro-tarjeta);
+  border: 1px solid var(--negro-borde);
+  border-top: 3px solid var(--rosa-principal);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Tarjeta de bienvenida */
+.hero-card {
+  text-align: center;
+  background: linear-gradient(160deg, #1b151e 0%, #120f14 100%);
+  border: 1px solid rgba(255, 105, 180, 0.35);
+}
+
+/* Etiqueta blanca con texto oscuro */
+.badge-rosa {
+  display: inline-block;
+  background-color: var(--blanco-toque);
+  color: var(--negro-base);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+h1, h2, h3, h4 {
+  color: var(--blanco-toque);
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.8rem;
+}
+
+h3 {
+  color: var(--rosa-claro);
+  font-size: 1.25rem;
+}
+
+p {
+  color: var(--texto-gris);
+  margin-bottom: 12px;
+}
+
+/* Botones en rosa y blanco */
+button,
+.btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 20px;
+  background-color: var(--rosa-principal);
+  color: var(--negro-base);
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+  background-color: var(--blanco-toque);
+  color: var(--negro-base);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--rosa-claro);
+  border: 1px solid var(--rosa-principal);
+  margin-left: 8px;
+}
+
+.btn-outline:hover {
+  background-color: var(--rosa-principal);
+  color: var(--negro-base);
+}
+
+/* Galería compacta de tatuajes */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.tattoo-card {
+  background-color: var(--negro-base);
+  border: 1px solid var(--negro-borde);
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 250px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tattoo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--rosa-principal);
+}
+
+/* Tamaño compacto para las fotos de la galería */
+.tattoo-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.tattoo-info {
+  padding: 12px;
+}
+
+.tattoo-info h4 {
+  color: var(--rosa-claro);
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.tattoo-info p {
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+
+/* Tarjetas de servicios */
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.servicio-item {
+  background-color: var(--negro-base);
+  border-left: 3px solid var(--rosa-principal);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.servicio-item strong {
+  color: var(--blanco-toque);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Campos de formulario */
+form label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--rosa-claro);
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--negro-borde);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background-color: var(--negro-base);
+  color: var(--blanco-toque);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  outline: none;
+  border-color: var(--rosa-principal);
+}
+
+/* Tabla de citas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  background-color: var(--negro-base);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th {
+  background-color: var(--rosa-principal);
+  color: var(--negro-base);
+  text-align: left;
+  padding: 12px;
+  font-weight: 700;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--negro-borde);
+  color: var(--blanco-suave);
+}
+
+/* Pie de página */
+.footer {
+  background-color: var(--negro-base);
+  border-top: 2px solid var(--rosa-principal);
+  color: var(--rosa-claro);
+  text-align: center;
+  padding: 18px;
+  font-size: 0.9rem;
+  margin-top: 36px;
+}
+
+.footer p {
+  color: var(--rosa-claro);
+  margin-bottom: 0;
+}
