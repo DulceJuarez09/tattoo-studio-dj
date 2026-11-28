@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Citas - Tattoo Studio DJ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <!-- Barra superior del panel -->
+    <header class="topbar">
+        <div class="brand-box">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo de Tattoo Studio DJ">
+            <div class="brand-title">Tattoo <span>Studio DJ</span></div>
+        </div>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Formulario para agregar una nueva cita -->
+        <section class="card">
+            <h2>Registrar nueva cita</h2>
+            <form method="POST" action="/citas">
+                <label>Nombre del cliente:</label>
+                <input type="text" name="cliente" placeholder="Nombre del cliente" required>
+
+                <label>Zona del cuerpo / Idea del tatuaje:</label>
+                <input type="text" name="zona_idea" placeholder="Ej. Antebrazo - Rosa blackwork" required>
+
+                <label>Fecha de la sesión:</label>
+                <input type="date" name="fecha" required>
+
+                <label>Cotización / Precio ($):</label>
+                <input type="number" name="precio" step="0.01" placeholder="1500" required>
+
+                <button type="submit">Guardar cita</button>
+            </form>
+        </section>
+
+        <!-- Tabla donde muestro las citas guardadas -->
+        <section class="card">
+            <h2>Citas agendadas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Zona / Idea</th>
+                        <th>Fecha</th>
+                        <th>Precio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Recorro cada cita enviada desde Flask -->
+                    {% for cita in citas %}
+                    <tr>
+                        <td>{{ cita.id }}</td>
+                        <td>{{ cita.cliente }}</td>
+                        <td>{{ cita.zona_idea }}</td>
+                        <td>{{ cita.fecha }}</td>
+                        <td>${{ cita.precio }}</td>
+                        <td>
+                            <a href="/editar/{{ cita.id }}" style="color: var(--rosa-claro); margin-right: 10px;">Editar</a>
+                            <a href="/eliminar/{{ cita.id }}" style="color: var(--rosa-principal);" onclick="return confirm('¿Seguro que quieres eliminar esta cita?');">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align: center;">No hay citas registradas todavía.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Tattoo Studio DJ • Administración de Citas</p>
+    </footer>
+</body>
+</html>

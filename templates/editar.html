@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Cita - Tattoo Studio DJ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <!-- Barra superior con regreso al panel -->
+    <header class="topbar">
+        <div class="brand-box">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo de Tattoo Studio DJ">
+            <div class="brand-title">Tattoo <span>Studio DJ</span></div>
+        </div>
+        <nav>
+            <a href="/citas">Volver a citas</a>
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 600px;">
+        <!-- Formulario para actualizar la cita seleccionada -->
+        <section class="card">
+            <h2>Modificar datos de la cita</h2>
+            <form method="POST" action="/editar/{{ cita.id }}">
+                <label>Nombre del cliente:</label>
+                <input type="text" name="cliente" value="{{ cita.cliente }}" required>
+
+                <label>Zona del cuerpo / Idea:</label>
+                <input type="text" name="zona_idea" value="{{ cita.zona_idea }}" required>
+
+                <label>Fecha:</label>
+                <input type="date" name="fecha" value="{{ cita.fecha }}" required>
+
+                <label>Precio estimado ($):</label>
+                <input type="number" name="precio" step="0.01" value="{{ cita.precio }}" required>
+
+                <button type="submit">Actualizar cita</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Tattoo Studio DJ • Actualizacion de Registros</p>
+    </footer>
+</body>
+</html>

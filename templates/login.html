@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Tattoo Studio DJ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <!-- Barra superior con enlace de regreso -->
+    <header class="topbar">
+        <div class="brand-box">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo de Tattoo Studio DJ">
+            <div class="brand-title">Tattoo <span>Studio DJ</span></div>
+        </div>
+        <nav>
+            <a href="/">Volver al inicio</a>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 460px;">
+        <!-- Formulario para iniciar sesión -->
+        <section class="card">
+            <h2>Acceso al panel</h2>
+            <p>Escribe tu usuario y contraseña para administrar las citas.</p>
+
+            <!-- Muestro un mensaje si los datos ingresados no coinciden -->
+            {% if error %}
+                <p style="color: var(--rosa-principal); font-weight: bold;">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" action="/login">
+                <label>Usuario:</label>
+                <input type="text" name="usuario" placeholder="tatuador" required>
+
+                <label>Contraseña:</label>
+                <input type="password" name="contrasena" placeholder="••••" required>
+
+                <button type="submit" style="width: 100%;">Entrar al panel</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Tattoo Studio DJ • Acceso Administrativo</p>
+    </footer>
+</body>
+</html>

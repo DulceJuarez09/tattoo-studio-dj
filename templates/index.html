@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tattoo Studio DJ</title>
+    <!-- Cargo mis estilos desde la carpeta static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <!-- Encabezado con el logo, nombre del estudio y enlaces -->
+    <header class="topbar">
+        <div class="brand-box">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo de Tattoo Studio DJ">
+            <div class="brand-title">Tattoo <span>Studio DJ</span></div>
+        </div>
+        <nav>
+            <a href="{{ url_for('login') }}">Iniciar sesión</a>
+            <a href="{{ url_for('citas') }}">Panel de citas</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Tarjeta de bienvenida principal -->
+        <section class="card hero-card">
+            <!-- Saludo inicial pedido para la portada -->
+            <span class="badge-rosa">ESTUDIO DE TATUAJE</span>
+            <h2>Arte personalizado en tu piel</h2>
+            <p>Cotiza tu diseño, elige la zona del cuerpo y agenda tu proxima sesión en <strong>Tattoo Studio DJ</strong> de forma rapida y segura.</p>
+            <a href="{{ url_for('login') }}" class="btn">Agendar mi cita</a>
+            <a href="{{ url_for('citas') }}" class="btn btn-outline">Mis Citas</a>
+        </section>
+
+        <!-- Galería de algunas fotos de tatuajes -->
+        <section class="card">
+            <h3>Galería de tatuajes</h3>
+            <p>Algunos ejemplos de estilos y trabajos que manejamos en el estudio.</p>
+
+            <div class="galeria-grid">
+                <!-- Ejemplos de estilos que manejamos -->
+                <article class="tattoo-card">
+                    <img src="{{ url_for('static', filename='img/tat1.jpg') }}" alt="Tatuaje Blackwork">
+                    <div class="tattoo-info">
+                        <h4>Blackwork y Sombras</h4>
+                        <p>Contrastes oscuros y composiciones detalladas en brazo.</p>
+                    </div>
+                </article>
+
+                <article class="tattoo-card">
+                    <img src="{{ url_for('static', filename='img/tat2.jpg') }}" alt="Tatuaje Fine Line">
+                    <div class="tattoo-info">
+                        <h4>Fine Line</h4>
+                        <p>Trazos finos, detalles botánicos y diseños delicados.</p>
+                    </div>
+                </article>
+
+                <article class="tattoo-card">
+                    <img src="{{ url_for('static', filename='img/tat3.jpg') }}" alt="Diseño personalizado">
+                    <div class="tattoo-info">
+                        <h4>Piezas Personalizadas</h4>
+                        <p>Diseños a medida adaptados a la zona y estilo del cliente.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección de servicios del estudio-->
+        <section class="card">
+            <h3>Servicios y funciones del estudio</h3>
+            <p>Todo lo que necesitas para planear y agendar tu próximo tatuaje.</p>
+
+            <div class="servicios-grid">
+                <div class="servicio-item">
+                    <strong>Diseños a medida</strong>
+                    <p>Creamos propuestas únicas adaptadas a tu idea, estilo y la zona del cuerpo que quieras tatuar.</p>
+                </div>
+                <div class="servicio-item">
+                    <strong>Agenda en linea</strong>
+                    <p>Reserva, reprograma o consulta los detalles de tu próxima sesión de forma rapida y sin complicaciones.</p>.</p>
+                </div>
+                <div class="servicio-item">
+                    <strong>Espacio exclusivo</strong>
+                    <p>Gestiona tus citas y el seguimiento de tu proyecto desde tu cuenta personal de cliente.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <p>Tattoo Studio DJ</p>
+    </footer>
+</body>
+</html>
